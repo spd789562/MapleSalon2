@@ -1,12 +1,14 @@
 import { Show } from 'solid-js';
 
 import CloseIcon from 'lucide-solid/icons/x';
+import { Button } from '@/components/ui/button';
 import { IconButton } from '@/components/ui/icon-button';
 import {
   Toaster,
   Root as Toast,
   Title,
   Description,
+  ActionTrigger,
   CloseTrigger,
   createToaster,
 } from '@/components/ui/toast';
@@ -25,6 +27,17 @@ export const GlobalToast = () => {
           <Title>{toast().title}</Title>
           <Show when={toast().description}>
             {(desc) => <Description>{desc()}</Description>}
+          </Show>
+          <Show when={toast().action}>
+            {(action) => (
+              <ActionTrigger
+                asChild={(props) => (
+                  <Button {...props()} variant="link" size="sm" px="0">
+                    {action().label}
+                  </Button>
+                )}
+              />
+            )}
           </Show>
           <CloseTrigger
             asChild={(props) => (

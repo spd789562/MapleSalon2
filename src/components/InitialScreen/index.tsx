@@ -18,6 +18,7 @@ import { ClearCacheSwitch } from './ClearCacheSwitch';
 
 export const InitialScreen = () => {
   const t = useTranslate();
+
   return (
     <ScreenPositioner>
       <LoadText />

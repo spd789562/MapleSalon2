@@ -42,6 +42,8 @@
         }
       ]
     },
+    "opener:allow-open-url",
+    "opener:allow-default-urls",
     "shell:allow-open"
   ]
 }
