@@ -32,16 +32,21 @@ export async function updateLatestVersion() {
   if (Date.now() - latestCheckTime < RELEASE_CHECKING_INTERVAL) {
     return;
   }
-  const response = (await fetch(LATEST_RELEASE_URL).then((r) =>
-    r.json(),
-  )) as GithubReleaseResponse;
-  const version = response.tag_name?.split('v')?.[1] || '';
-  if (!version) {
-    return;
+  try {
+    const response = (await fetch(LATEST_RELEASE_URL).then((r) =>
+      r.json(),
+    )) as GithubReleaseResponse;
+    const version = response?.tag_name?.split('v')?.[1] || '';
+    if (!version) {
+      return;
+    }
+    $latestVersion.set(version);
+    if (response?.html_url) {
+      $latestReleaseUrl.set(response.html_url);
+    }
+  } catch (error) {
+    console.error(error);
+  } finally {
+    latestCheckTime = Date.now();
   }
-  $latestVersion.set(version);
-  if (response.html_url) {
-    $latestReleaseUrl.set(response.html_url);
-  }
-  latestCheckTime = Date.now();
 }
