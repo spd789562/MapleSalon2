@@ -21,9 +21,9 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
     
-    "baseUrl": ".",
     "paths": {
       "@/*": ["./src/*"],
+      "styled-system/*": ["./styled-system/*"]
     },
     "types": [
       "vite-plugin-glsl/ext",
