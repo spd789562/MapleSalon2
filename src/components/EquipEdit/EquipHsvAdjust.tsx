@@ -21,8 +21,12 @@ import { SimpleSelect as Select } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
 import { IconButton } from '@/components/ui/icon-button';
 import { EquipHsvSlider } from './EquipHsvSlider';
+import { AdjustBlackSwitch } from './AdjustBlackSwitch';
 
 import { ColorRange } from '@/renderer/filter/hsvAdjustmentFilter';
+
+/** the random button is hidden for now */
+const SHOW_RANDOM_BUTTON = false;
 
 export interface EquipHsvAdjustProps {
   id: number;
@@ -34,8 +38,16 @@ export const EquipHsvAdjust = (props: EquipHsvAdjustProps) => {
   const itemChange = useDynamicPureStore(getItemChangeById);
 
   const createItemChange =
-    (property: 'colorRange' | 'hue' | 'saturation' | 'brightness' | 'alpha') =>
-    (value: number) => {
+    <T extends number | boolean>(
+      property:
+        | 'colorRange'
+        | 'adjustBlack'
+        | 'hue'
+        | 'saturation'
+        | 'brightness'
+        | 'alpha',
+    ) =>
+    (value: T) => {
       const category = itemChange()?.category;
       if (!category) {
         return;
@@ -81,7 +93,8 @@ export const EquipHsvAdjust = (props: EquipHsvAdjustProps) => {
       batchUpdateItemHsvInfo(subCategory, data);
     }
   }
-  const handleColorRangeChange = createItemChange('colorRange');
+  const handleColorRangeChange = createItemChange<number>('colorRange');
+  const handleAdjustBlackChange = createItemChange<boolean>('adjustBlack');
   const handleHueChange = createItemChange('hue');
   const handleSaturationChange = createItemChange('saturation');
   const handleBrightnessChange = createItemChange('brightness');
@@ -140,7 +153,8 @@ export const EquipHsvAdjust = (props: EquipHsvAdjustProps) => {
               handleColorRangeChange(Number(detail.value[0]));
             }}
           />
-          <Show when={props.hasRandom}>
+          {/* random button is hidden for now, the adjust black switch takes its place */}
+          <Show when={SHOW_RANDOM_BUTTON && props.hasRandom}>
             <IconButton
               marginLeft="auto"
               variant="outline"
@@ -151,6 +165,10 @@ export const EquipHsvAdjust = (props: EquipHsvAdjustProps) => {
               <RandomLineIcon />
             </IconButton>
           </Show>
+          <AdjustBlackSwitch
+            checked={!!itemChange()?.item.adjustBlack}
+            onCheckedChange={handleAdjustBlackChange}
+          />
         </HStack>
         <VStack gap="0.5" w="full">
           <EquipHsvSlider

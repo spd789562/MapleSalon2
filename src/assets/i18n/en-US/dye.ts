@@ -14,6 +14,8 @@ export const dict: DyeDictionary = {
   colorRangePurple: 'Purple',
 
   randomPrism: 'Random',
+  adjustBlack: 'Black',
+  adjustBlackTip: 'The dye effect will also be applied to pure black',
   adjust: 'Adjust',
 
   color: 'Color',

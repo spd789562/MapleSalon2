@@ -20,6 +20,8 @@ export function makeCharacterHash(character: CharacterData) {
     ] as CharacterItemInfo;
     baseHash += `,${key},${item.id}`;
     baseHash += [
+      item.colorRange,
+      item.adjustBlack,
       item.hue,
       item.saturation,
       item.brightness,

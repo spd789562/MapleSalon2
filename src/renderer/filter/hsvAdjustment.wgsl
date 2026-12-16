@@ -3,6 +3,7 @@ struct HsvUniforms {
     uAlpha:f32,
     uColorStart:f32,
     uColorEnd:f32,
+    uAdjustBlack:f32,
 };
 
 @group(0) @binding(1) var uTexture: texture_2d<f32>; 
@@ -23,6 +24,7 @@ fn mainFragment(
 
     let uColorStart: f32 = hsvUniforms.uColorStart;
     let uColorEnd: f32 = hsvUniforms.uColorEnd;
+    let adjustBlack: bool = hsvUniforms.uAdjustBlack > 0.5;
 
     var resultHSV: vec3<f32> = rgb2hsv(resultRGB);
 
@@ -46,7 +48,7 @@ fn mainFragment(
       hue_to_compared >= uColorStart && 
       hue_to_compared <= uColorEnd &&
       // vec3(bool) need to use any to cmp with single bool
-      any(color.rgb != vec3(0.0)) &&
+      (adjustBlack || any(color.rgb != vec3(0.0))) &&
       any(color.rgb != vec3(1.0))
     ) {
         // hue

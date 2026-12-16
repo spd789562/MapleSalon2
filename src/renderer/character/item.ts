@@ -466,6 +466,8 @@ export class CharacterItem implements RenderItemInfo {
       hsvFilter.colorRange = 0;
     }
 
+    hsvFilter.adjustBlack = !!this.info.adjustBlack;
+
     if (this.info.hue !== undefined) {
       // convert 0 ~ 360 to 0 ~ 180 -> -180 ~ 0
       hsvFilter.hue = this.info.hue > 180 ? this.info.hue - 360 : this.info.hue;

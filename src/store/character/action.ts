@@ -388,8 +388,14 @@ export function selectNewItem(
 
 export function updateItemHsvInfo(
   category: EquipSubCategory,
-  field: 'colorRange' | 'hue' | 'saturation' | 'brightness' | 'alpha',
-  value: number,
+  field:
+    | 'colorRange'
+    | 'adjustBlack'
+    | 'hue'
+    | 'saturation'
+    | 'brightness'
+    | 'alpha',
+  value: number | boolean,
 ) {
   const hasChanges = $currentItemChanges.get()[category];
   if (hasChanges) {
@@ -444,6 +450,7 @@ export function resetItemHsvInfo(category: EquipSubCategory) {
       category,
       Object.assign({}, originItem, {
         colorRange: 0,
+        adjustBlack: false,
         hue: 0,
         saturation: 0,
         brightness: 0,

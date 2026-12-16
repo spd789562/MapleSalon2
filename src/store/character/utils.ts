@@ -31,6 +31,9 @@ export function copyHsvInfo(info: ItemInfo) {
   if (info.colorRange) {
     copyInfo.colorRange = info.colorRange;
   }
+  if (info.adjustBlack) {
+    copyInfo.adjustBlack = info.adjustBlack;
+  }
   if (info.hue) {
     copyInfo.hue = info.hue;
   }
