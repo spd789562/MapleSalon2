@@ -10,6 +10,7 @@ import {
 } from '@/store/equipFavorite';
 
 import { Grid } from 'styled-system/jsx/grid';
+import { Box } from 'styled-system/jsx/box';
 import { Button } from '@/components/ui/button';
 import * as RadioButtonGroup from '@/components/ui/radioButtonGroup';
 import { CategoryIcon } from '@/components/elements/CategoryIcon';
@@ -66,9 +67,11 @@ export const CategorySelection = () => {
             <RadioButtonGroup.Item value={option().id}>
               <RadioButtonGroup.ItemControl />
               <RadioButtonGroup.ItemHiddenInput />
-              <RadioButtonGroup.ItemText>
+              <RadioButtonGroup.ItemText flex="1">
                 <CategoryIcon category={option().id} size={20} />
-                {t(option().label) as string}
+                <Box flex="1" textAlign="center">
+                  {t(option().label) as string}
+                </Box>
               </RadioButtonGroup.ItemText>
             </RadioButtonGroup.Item>
           )}
@@ -95,7 +98,9 @@ export const CategorySelectionToggle = () => {
   return (
     <Button variant="outline" w={32} onClick={handleClick}>
       <CategoryIcon category={option().id} size={20} />
-      {t(option().label) as string}
+      <Box flex="1" textAlign="center">
+        {t(option().label) as string}
+      </Box>
     </Button>
   );
 };
