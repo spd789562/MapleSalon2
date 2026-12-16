@@ -14,7 +14,7 @@ import { $equipmentDrawerSyncSkinChange } from '@/store/trigger';
 import { useDynamicPureStore } from '@/store';
 
 import ResetIcon from 'lucide-solid/icons/rotate-ccw';
-import RandomLineIcon from 'mingcute_icon/svg/other/random_line.svg';
+import RandomLineIcon from '@mingcute/svg/core-regular/random.svg';
 import { VStack } from 'styled-system/jsx/vstack';
 import { HStack } from 'styled-system/jsx/hstack';
 import { SimpleSelect as Select } from '@/components/ui/select';

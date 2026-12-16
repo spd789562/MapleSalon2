@@ -1,6 +1,6 @@
 import { $equpimentDrawerOpen } from '@/store/trigger';
 
-import HangerIcon from 'mingcute_icon/svg/other/coathanger_line.svg';
+import HangerIcon from '@mingcute/svg/core-regular/coathanger.svg';
 import { SideOpenButton } from '@/components/ui/sideOpenButton';
 
 export const EquipOpenButton = () => {

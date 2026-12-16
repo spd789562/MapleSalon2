@@ -7,11 +7,6 @@ export interface SideOpenButtonProps extends ButtonProps {
   top?: ButtonProps['top'];
 }
 export const SideOpenButton = (props: SideOpenButtonProps) => {
-  const directionProps =
-    props.direction === 'left'
-      ? { left: 0, borderTopLeftRadius: 0, borderBottomLeftRadius: 0 }
-      : { right: 0, borderTopRightRadius: 0, borderBottomRightRadius: 0 };
-
   return (
     <Portal>
       <Button
@@ -19,7 +14,9 @@ export const SideOpenButton = (props: SideOpenButtonProps) => {
         size="sm"
         top={props.top || 4}
         boxShadow="1px 2px 4px rgba(0, 0, 0, 0.3)"
-        {...directionProps}
+        {...(props.direction === 'left'
+          ? { left: 0, borderTopLeftRadius: 0, borderBottomLeftRadius: 0 }
+          : { right: 0, borderTopRightRadius: 0, borderBottomRightRadius: 0 })}
         {...props}
       />
     </Portal>

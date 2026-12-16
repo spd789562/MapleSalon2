@@ -62,7 +62,7 @@ export const ToolTabsRadioGroup = () => {
       >
         <Grid
           gridTemplateColumns="repeat(8, 1fr)"
-          gridRow={1}
+          gridRow="span 1 / span 1"
           alignItems="center"
           gap={2}
         >

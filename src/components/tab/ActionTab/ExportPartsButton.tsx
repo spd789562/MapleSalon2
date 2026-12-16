@@ -6,7 +6,7 @@ import { useTranslate } from '@/context/i18n';
 import { $forceExportEffect } from '@/store/toolTab';
 import { $globalRenderer } from '@/store/renderer';
 
-import PluginLineIcon from 'mingcute_icon/svg/device/plugin_2_line.svg';
+import PluginLineIcon from '@mingcute/svg/core-regular/plugin-2.svg';
 import { Button, type ButtonProps } from '@/components/ui/button';
 import type { ActionCharacterRef } from './ActionCharacter';
 import { SpinLoading } from '@/components/elements/SpinLoading';

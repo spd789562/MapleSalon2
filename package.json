@@ -17,6 +17,7 @@
     "@ark-ui/solid": "^5.15.4",
     "@esotericsoftware/spine-core": "4.2.66",
     "@esotericsoftware/spine-pixi-v8": "4.2.66",
+    "@mingcute/svg": "^3.1.0",
     "@nanostores/solid": "0.4.2",
     "@pdf-lib/upng": "1.0.1",
     "@solid-primitives/i18n": "2.1.1",
@@ -48,7 +49,8 @@
     "wasm-webp": "0.0.2"
   },
   "devDependencies": {
-    "@pandacss/dev": "0.43.0",
+    "@pandacss/dev": "^2.7.0",
+    "@pandacss/preset-base": "^2.7.0",
     "@park-ui/panda-preset": "0.39.0",
     "@tauri-apps/cli": ">=2.6.2",
     "@types/dom-to-image": "2.6.7",
