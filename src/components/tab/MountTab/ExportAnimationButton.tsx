@@ -14,6 +14,7 @@ import { downloadBlob, downloadCanvas } from '@/utils/download';
 import { nextTick } from '@/utils/eventLoop';
 
 import { ActionExportType, ActionExportTypeExtensions } from '@/const/toolTab';
+import type { UniversalFrame } from '@/renderer/makeCanvasFrame';
 
 export const ExportAnimationButton = () => {
   const t = useTranslate();
@@ -39,7 +40,8 @@ export const ExportAnimationButton = () => {
         onProgress: updateExportProgress,
       });
       if (data.frames.length === 1) {
-        downloadCanvas(data.frames[0].canvas, `mount-${state.mountRef.id}.png`);
+        const frameData = data.frames[0] as UniversalFrame;
+        downloadCanvas(frameData.canvas, `mount-${state.mountRef.id}.png`);
         toaster.success({
           title: t('export.success'),
         });

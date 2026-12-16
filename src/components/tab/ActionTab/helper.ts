@@ -81,7 +81,9 @@ export async function getAnimatedCharacterBlob(
       height: data.height,
     });
     if (buffer) {
-      blob = new Blob([buffer], { type: ActionExportTypeMimeType[type] });
+      blob = new Blob([buffer as Uint8Array<ArrayBuffer>], {
+        type: ActionExportTypeMimeType[type],
+      });
     }
   }
 
