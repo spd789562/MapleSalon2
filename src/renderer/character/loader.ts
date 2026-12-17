@@ -138,7 +138,7 @@ class Loader {
 
     const promise = Assets.load<unknown>({
       alias: `parse/${path}`,
-      loadParser: 'loadJson',
+      parser: 'loadJson',
       src: `${this.apiHost}/node/parse/${path}`,
     }).catch(() => null);
 
@@ -163,7 +163,7 @@ class Loader {
 
     const data = await Assets.load<T>({
       alias: path,
-      loadParser: 'loadJson',
+      parser: 'loadJson',
       src: `${this.apiHost}/node/json/${path}?force_parse=true&simple=true&cache=14400`,
     }).catch(() => null);
 
@@ -181,7 +181,7 @@ class Loader {
 
     const data = await Assets.load<T>({
       alias,
-      loadParser: 'loadJson',
+      parser: 'loadJson',
       src: `${this.apiHost}/node/json/${alias}${inEffect ? '/effect' : ''}?simple=true&cache=14400`,
     }).catch(() => {
       this.noEffectMap.add(id);
@@ -201,7 +201,7 @@ class Loader {
 
     const data = await Assets.load<T>({
       alias,
-      loadParser: 'loadJson',
+      parser: 'loadJson',
       src: `${this.apiHost}/node/json/${alias}/effect?simple=true&cache=14400`,
     });
 

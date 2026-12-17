@@ -49,7 +49,7 @@ export class SkillPart implements AnimatableFrame {
       {
         alias: this.url,
         src: CharacterLoader.getPieceUrl(this.url),
-        loadParser: 'loadTextures',
+        parser: 'loadTextures',
         format: '.webp',
       } as UnresolvedAsset,
     ];

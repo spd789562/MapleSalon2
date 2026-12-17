@@ -74,14 +74,14 @@ export class ParticleEmitter {
     const path = `Effect/particle.img/${name}`;
     const data = await Assets.load<WzParticleData>({
       alias: path,
-      loadParser: 'loadJson',
+      parser: 'loadJson',
       src: `${$apiHost.get()}/node/json/${path}?force_parse=true&simple=true`,
     });
     const textureUrl = data.texture._outlink || data.texture.path;
     const texture = await Assets.load({
       alias: textureUrl,
       src: `${$apiHost.get()}/node/image/${textureUrl}?force_parse=true&cache=7200`,
-      loadParser: 'loadTextures',
+      parser: 'loadTextures',
       format: '.webp',
     });
     return new ParticleEmitter(data, texture);

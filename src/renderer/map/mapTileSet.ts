@@ -83,7 +83,7 @@ export class MapTileSet extends Container {
         ({
           alias: name,
           src: CharacterLoader.getPieceUrl(name),
-          loadParser: 'loadTextures',
+          parser: 'loadTextures',
           format: '.webp',
         }) as UnresolvedAsset,
     );

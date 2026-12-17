@@ -48,6 +48,10 @@ export class BaseMedal extends Container {
         fontFamily: 'SimSun, MingLiU, sans-serif',
         align: 'center',
       },
+      textureStyle: {
+        scaleMode: 'nearest',
+      },
+      resolution: window.devicePixelRatio || 2,
     });
     this.textNode.zIndex = 10;
     this.type = medalType as MedalType;

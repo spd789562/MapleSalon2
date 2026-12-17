@@ -31,6 +31,10 @@ export class ChatBalloon extends Container {
         wordWrap: true,
         wordWrapWidth: 90,
       },
+      textureStyle: {
+        scaleMode: 'nearest',
+      },
+      resolution: window.devicePixelRatio || 2,
     });
     this.textNode.zIndex = 10;
     this.background = new ChatBalloonBackground();

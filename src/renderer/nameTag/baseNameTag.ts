@@ -41,6 +41,10 @@ export class BaseNameTag extends Container {
         fontFamily: 'SimSun, MingLiU, sans-serif',
         align: 'center',
       },
+      textureStyle: {
+        scaleMode: 'nearest',
+      },
+      resolution: window.devicePixelRatio || 2,
     });
     this.nameTagPosition = position;
     this.textNode.zIndex = 10;
@@ -113,7 +117,7 @@ export class BaseNameTag extends Container {
     if (!this.background) {
       return;
     }
-    /* @ts-ignore */
+    /* @ts-expect-error */
     this.background.updatePiece(this.tagWz);
 
     this.textColor = getWzClrColor(this.tagWz.clr);
