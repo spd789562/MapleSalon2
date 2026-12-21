@@ -1,6 +1,6 @@
 import { useTranslate } from '@/context/i18n';
 
-import DiscordLine from 'mingcute_icon/svg/logo/discord_line.svg';
+import DiscordLine from '@mingcute/svg/core-regular/discord.svg';
 import { Link } from '@/components/ui/link';
 
 const DISCORD_LINK = 'https://discord.gg/pXa6e6GHxy';

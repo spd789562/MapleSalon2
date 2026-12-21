@@ -149,7 +149,7 @@ export class DyeableSprite extends Container {
            so use normal path here and let it _oulink to dest path
          */
         src: CharacterLoader.getPieceUrl(dyeUrl.replace('_Canvas/', '')),
-        loadParser: 'loadTextures',
+        parser: 'loadTextures',
         format: '.webp',
       });
     } catch (e) {

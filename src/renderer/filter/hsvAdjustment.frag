@@ -6,9 +6,10 @@ uniform vec3 uHsv;
 uniform float uAlpha;
 uniform float uColorStart;
 uniform float uColorEnd;
+uniform float uAdjustBlack;
 
 
-/* code from https://gist.github.com/983/e170a24ae8eba2cd174f */
+// code from https://gist.github.com/983/e170a24ae8eba2cd174f
 vec3 rgb2hsv(vec3 c) {
     vec4 K = vec4(0.0, -1.0 / 3.0, 2.0 / 3.0, -1.0);
     vec4 p = mix(vec4(c.bg, K.wz), vec4(c.gb, K.xy), step(c.b, c.g));
@@ -103,7 +104,7 @@ void main() {
     if (
       hueToCompared >= uColorStart && 
       hueToCompared <= uColorEnd && 
-      color.rgb != vec3(0.0) && 
+      (uAdjustBlack > 0.5 || color.rgb != vec3(0.0)) && 
       color.rgb != vec3(1.0)
     ) {
         // hue

@@ -1,5 +1,4 @@
 import { defineConfig } from 'vite';
-import path from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
 import solid from 'vite-plugin-solid';
 import glsl from 'vite-plugin-glsl';
@@ -32,8 +31,8 @@ export default defineConfig(async () => ({
 
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, 'src'),
-      'styled-system': path.resolve(__dirname, 'styled-system'),
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
+      'styled-system': fileURLToPath(new URL('./styled-system', import.meta.url)),
       'lucide-solid/icons': fileURLToPath(
         new URL(
           './node_modules/lucide-solid/dist/source/icons',
@@ -43,19 +42,21 @@ export default defineConfig(async () => ({
     },
   },
 
-  /* target es2022 to fix esbuild "top level await" feature */
+  /* target es2022 so top-level await is kept */
   build: {
-    target: "es2022"
+    target: 'es2022',
   },
-  esbuild: {
-    target: "es2022"
+  oxc: {
+    target: 'es2022',
   },
   /* fix wasm-webp's wasm not been include */
   optimizeDeps: {
     exclude: ['wasm-webp'],
-    esbuildOptions: {
-      target: "es2022",
-    }
+    rolldownOptions: {
+      transform: {
+        target: 'es2022',
+      },
+    },
   },
   assetsInclude: ['**/wasm-webp/**/*.wasm'],
 

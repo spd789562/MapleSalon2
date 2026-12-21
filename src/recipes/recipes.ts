@@ -18,10 +18,11 @@ export const recipes: Record<string, Partial<RecipeConfig>> = {
   cssTooltip,
   topBarToggle,
   topBarPositioner,
-  tour,
 };
 
 export const slotRecipes: Record<string, Partial<SlotRecipeConfig>> = {
+  tour,
+
   clipboard: {
     jsx: ['Clipboard', /.*Clipboard$/],
   },
@@ -110,7 +111,7 @@ export const slotRecipes: Record<string, Partial<SlotRecipeConfig>> = {
             _open: {
               animation: 'drawer-in-top',
             },
-            _close: {
+            _closed: {
               animation: 'drawer-out-top',
             },
           },
@@ -119,6 +120,11 @@ export const slotRecipes: Record<string, Partial<SlotRecipeConfig>> = {
     },
   },
   numberInput: {
+    base: {
+      input: {
+        gridRow: 'span 2 / span 2',
+      },
+    },
     defaultVariants: {
       size: 'sm',
     },

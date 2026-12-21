@@ -10,6 +10,7 @@ import {
   type EquipCategorySelections,
 } from '@/store/equipDrawer';
 
+import { Box } from 'styled-system/jsx/box';
 import { Grid } from 'styled-system/jsx/grid';
 import { Button } from '@/components/ui/button';
 import * as RadioButtonGroup from '@/components/ui/radioButtonGroup';
@@ -64,9 +65,11 @@ export const CategorySelection = () => {
             <RadioButtonGroup.Item value={option().id}>
               <RadioButtonGroup.ItemControl />
               <RadioButtonGroup.ItemHiddenInput />
-              <RadioButtonGroup.ItemText>
+              <RadioButtonGroup.ItemText flex="1">
                 <CategoryIcon category={option().id} size={20} />
-                {t(option().label) as string}
+                <Box flex="1" textAlign="center">
+                  {t(option().label) as string}
+                </Box>
               </RadioButtonGroup.ItemText>
             </RadioButtonGroup.Item>
           )}
@@ -93,9 +96,16 @@ export const CategorySelectionToggle = () => {
 
   return (
     <Show when={isShowing()}>
-      <Button id="button-equipment-category-selection" variant="outline" w={32} onClick={handleClick}>
+      <Button
+        id="button-equipment-category-selection"
+        variant="outline"
+        w={32}
+        onClick={handleClick}
+      >
         <CategoryIcon category={option().id} size={20} />
-        {t(option().label) as string}
+        <Box flex="1" textAlign="center">
+          {t(option().label) as string}
+        </Box>
       </Button>
     </Show>
   );

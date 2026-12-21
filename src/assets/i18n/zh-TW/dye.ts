@@ -12,6 +12,8 @@ export const dict = {
   colorRangePurple: '紫色系',
 
   randomPrism: '隨機染色',
+  adjustBlack: '黑',
+  adjustBlackTip: '染色效果將會套用在純黑色上',
   adjust: '調整',
 
   color: '顏色',

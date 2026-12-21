@@ -2,7 +2,7 @@ import { styled } from 'styled-system/jsx/factory';
 
 import { useTranslate } from '@/context/i18n';
 
-import TranslateIcon from 'mingcute_icon/svg/editor/translate_2_line.svg';
+import TranslateIcon from '@mingcute/svg/core-regular/translate-2.svg';
 
 import { HStack } from 'styled-system/jsx/hstack';
 import { LocaleSelect } from '@/components/elements/LocaleSelect';

@@ -22,7 +22,7 @@ export const topBarPositioner = defineRecipe({
         transform: 'rotate(180deg)',
       },
     },
-    _close: {
+    _closed: {
       '& svg': {
         transitionDuration: '0.3s',
       },

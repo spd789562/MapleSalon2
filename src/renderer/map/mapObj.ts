@@ -39,7 +39,7 @@ export class MapObj extends Container {
       return {
         alias: frame[0],
         src: CharacterLoader.getPieceUrl(frame[0]),
-        loadParser: 'loadTextures',
+        parser: 'loadTextures',
         format: '.webp',
       } as UnresolvedAsset;
     });

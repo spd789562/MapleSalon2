@@ -61,6 +61,8 @@ export interface ItemInfo {
   alpha?: number;
 
   colorRange?: ColorRange;
+  /** apply the hsv effect to pure black as well */
+  adjustBlack?: boolean;
   hue?: number;
   saturation?: number;
   brightness?: number;

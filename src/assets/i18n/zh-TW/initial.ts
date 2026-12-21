@@ -1,3 +1,5 @@
+import { template } from '@solid-primitives/i18n';
+
 export const dict = {
   selectWzTitle: '選擇需載入的 Base.wz 檔案',
   selectNewFile: '選擇新檔',
@@ -28,4 +30,10 @@ export const dict = {
   loadExistBaseWz: '載入',
 
   removeHistory: '刪除此紀錄',
+
+  newReleaseTitle: '發現新版本',
+  newReleaseDesc: template<{ version: string }>(
+    '版本 {{version}} 已發布，可前往下載頁面更新。',
+  ),
+  newReleaseLink: '開啟下載頁面',
 };

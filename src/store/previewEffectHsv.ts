@@ -4,6 +4,7 @@ import { ColorRange } from '@/renderer/filter/hsvAdjustmentFilter';
 
 export interface PreviewEffectHsv {
   colorRange: ColorRange;
+  adjustBlack: boolean;
   hue: number;
   saturation: number;
   brightness: number;
@@ -12,6 +13,7 @@ export interface PreviewEffectHsv {
 
 export const DEFAULT_PREVIEW_EFFECT_HSV: PreviewEffectHsv = {
   colorRange: ColorRange.All,
+  adjustBlack: false,
   hue: 0,
   saturation: 0,
   brightness: 0,
@@ -28,23 +30,23 @@ export const $previewSkillEffectHsv = atom<PreviewEffectHsv>({
   ...DEFAULT_PREVIEW_EFFECT_HSV,
 });
 
-export function setPreviewChairEffectHsvField(
-  field: keyof PreviewEffectHsv,
-  value: number,
+export function setPreviewChairEffectHsvField<K extends keyof PreviewEffectHsv>(
+  field: K,
+  value: PreviewEffectHsv[K],
 ) {
   const prev = $previewChairEffectHsv.get();
   $previewChairEffectHsv.set({ ...prev, [field]: value });
 }
-export function setPreviewMountEffectHsvField(
-  field: keyof PreviewEffectHsv,
-  value: number,
+export function setPreviewMountEffectHsvField<K extends keyof PreviewEffectHsv>(
+  field: K,
+  value: PreviewEffectHsv[K],
 ) {
   const prev = $previewMountEffectHsv.get();
   $previewMountEffectHsv.set({ ...prev, [field]: value });
 }
-export function setPreviewSkillEffectHsvField(
-  field: keyof PreviewEffectHsv,
-  value: number,
+export function setPreviewSkillEffectHsvField<K extends keyof PreviewEffectHsv>(
+  field: K,
+  value: PreviewEffectHsv[K],
 ) {
   const prev = $previewSkillEffectHsv.get();
   $previewSkillEffectHsv.set({ ...prev, [field]: value });

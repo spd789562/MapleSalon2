@@ -29,6 +29,7 @@ function getPreviewFilter(
 function isDefaultPreviewHsv(state: PreviewEffectHsv): boolean {
   return (
     state.colorRange === ColorRange.All &&
+    !state.adjustBlack &&
     state.hue === 0 &&
     state.saturation === 0 &&
     state.brightness === 0 &&
@@ -49,6 +50,8 @@ export function configurePreviewHsvFilter(
   filter.enabled = true;
 
   filter.colorRange = state.colorRange;
+
+  filter.adjustBlack = state.adjustBlack;
 
   filter.hue = state.hue > 180 ? state.hue - 360 : state.hue;
 

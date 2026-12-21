@@ -40,6 +40,7 @@ import { CharacterExpressions } from '@/const/emotions';
 import { CharacterHandType } from '@/const/hand';
 import { CharacterEarType } from '@/const/ears';
 import { nextTick } from '@/utils/eventLoop';
+import { TagVersion } from '@/const/setting/tagVersion';
 
 export interface SimpleCharacterProps extends Partial<CharacterInfo> {
   title: string;
@@ -145,6 +146,7 @@ export const SimpleCharacter = (props: SimpleCharacterProps) => {
         nickTagId: props.nickTagId,
         extraParts: props.extraParts,
         items: totalItems(),
+        tagVersion: TagVersion.V2,
       };
       const hash = makeCharacterHash(characterData);
 

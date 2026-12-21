@@ -1,3 +1,4 @@
+import { template } from '@solid-primitives/i18n';
 import type { InitialDictionary } from '@/assets/i18n/type';
 
 export const dict: InitialDictionary = {
@@ -31,4 +32,10 @@ export const dict: InitialDictionary = {
   loadExistBaseWz: 'Load',
 
   removeHistory: 'remove history',
+
+  newReleaseTitle: 'New version available',
+  newReleaseDesc: template<{ version: string }>(
+    'Version {{version}} is ready. Open the release page to download it.',
+  ),
+  newReleaseLink: 'Open release page',
 };

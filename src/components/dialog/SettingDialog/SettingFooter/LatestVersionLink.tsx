@@ -6,18 +6,17 @@ import { useStore } from '@nanostores/solid';
 
 import {
   $latestVersion,
+  $latestReleaseUrl,
   $hasNewVersion,
   updateLatestVersion,
 } from '@/store/version';
 
 import { Text } from '@/components/ui/text';
 
-const RELEASE_PAGE_LINK =
-  'https://github.com/spd789562/MapleSalon2/releases/latest';
-
 export const LatestVersionLink = () => {
   const t = useTranslate();
   const version = useStore($latestVersion);
+  const releaseUrl = useStore($latestReleaseUrl);
   const hasNewVersion = useStore($hasNewVersion);
 
   onMount(() => {
@@ -30,7 +29,7 @@ export const LatestVersionLink = () => {
         {t('setting.newVersion')}:&nbsp;
         <Link
           as="a"
-          href={RELEASE_PAGE_LINK}
+          href={releaseUrl()}
           title={t('setting.goToDownload')}
           target="_blank"
         >

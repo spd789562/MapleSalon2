@@ -30,7 +30,7 @@ export async function loadAtlasAndImage(
     }
     const textures = await Assets.load<Texture>({
       src: CharacterLoader.getPieceUrl(url),
-      loadParser: 'loadTextures',
+      parser: 'loadTextures',
       format: '.webp',
     } as UnresolvedAsset);
     page.setTexture(SpineTexture.from(textures.source));

@@ -51,7 +51,16 @@ export default defineConfig({
     themes: ['light', 'dark'],
   },
 
-  conditions: {},
+  conditions: {
+    extend: {
+      // override the park-ui preset array style hover
+      hover: {
+        '@media (hover: hover) and (pointer: fine)': {
+          '&:is(:hover, [data-hover])': '@slot',
+        },
+      },
+    },
+  },
 
   // Useful for theme customization
   theme: {

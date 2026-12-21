@@ -53,6 +53,12 @@ export interface HsvAdjustmentFilterOptions {
    * @default ColorRange.All
    */
   colorRange: ColorRange;
+  /**
+   * Whether the effect should also be applied to pure black (#000000),
+   * which is ignored by default
+   * @default false
+   */
+  adjustBlack: boolean;
 }
 
 /**
@@ -71,12 +77,14 @@ export class HsvAdjustmentFilter extends Filter {
     lightness: 0,
     alpha: 1,
     colorRange: ColorRange.All,
+    adjustBlack: false,
   };
 
   public uniforms: {
     uHsv: Float32Array;
     uColorStart: number;
     uColorEnd: number;
+    uAdjustBlack: number;
   };
 
   private _hue!: number;
@@ -117,6 +125,7 @@ export class HsvAdjustmentFilter extends Filter {
           uAlpha: { value: localOption.alpha, type: 'f32' },
           uColorStart: { value: range[0], type: 'f32' },
           uColorEnd: { value: range[1], type: 'f32' },
+          uAdjustBlack: { value: localOption.adjustBlack ? 1 : 0, type: 'f32' },
         },
       },
     });
@@ -170,6 +179,10 @@ export class HsvAdjustmentFilter extends Filter {
     this.resources.hsvUniforms.uniforms.uAlpha = value;
   }
 
+  /**
+   * The filter effect range
+   * @default ColorRange.All
+   */
   get colorRange(): ColorRange {
     return this._colorRange;
   }
@@ -178,5 +191,16 @@ export class HsvAdjustmentFilter extends Filter {
     const range = MapleColorRange[value];
     this.resources.hsvUniforms.uniforms.uColorStart = range[0];
     this.resources.hsvUniforms.uniforms.uColorEnd = range[1];
+  }
+
+  /**
+   * Whether the effect should also be applied to pure black
+   * @default false
+   */
+  get adjustBlack(): boolean {
+    return this.resources.hsvUniforms.uniforms.uAdjustBlack > 0.5;
+  }
+  set adjustBlack(value: boolean) {
+    this.resources.hsvUniforms.uniforms.uAdjustBlack = value ? 1.0 : 0.0;
   }
 }

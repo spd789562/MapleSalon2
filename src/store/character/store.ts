@@ -35,7 +35,7 @@ export interface CharacterInfo {
   handType: CharacterHandType;
   skillId?: string;
   extraParts?: CharacterExtraPart[];
-  tagVersion: TagVersion;
+  tagVersion?: TagVersion;
 }
 
 export interface CharacterData extends Record<string, unknown>, CharacterInfo {

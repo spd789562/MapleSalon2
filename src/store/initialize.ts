@@ -1,5 +1,6 @@
 import { invoke } from '@tauri-apps/api/core';
 import { getCurrentWebview } from '@tauri-apps/api/webview';
+import { openUrl } from '@tauri-apps/plugin-opener';
 
 import type { AppTranslator } from '@/context/i18n';
 
@@ -28,6 +29,13 @@ import {
 
 import { toaster } from '@/components/GlobalToast';
 import { nextTick, sleep } from '@/utils/eventLoop';
+import {
+  $currentVersion,
+  $latestReleaseUrl,
+  $latestVersion,
+  updateCurrentVersion,
+  updateLatestVersion,
+} from '@/store/version';
 
 export enum InitLoadProgress {
   SaveFile = 'save_file',
@@ -52,7 +60,44 @@ export function getServerInfo() {
   }>('get_server_url');
 }
 
+let hasNotifiedNewRelease = false;
+
+function notifyNewRelease(t: AppTranslator) {
+  if (hasNotifiedNewRelease) {
+    return;
+  }
+  return checkNewRelease(t);
+}
+
+async function checkNewRelease(t: AppTranslator) {
+  try {
+    await Promise.all([updateCurrentVersion(), updateLatestVersion()]);
+  } catch (error) {
+    console.error(error);
+    return;
+  }
+  const current = $currentVersion.get();
+  const latest = $latestVersion.get();
+  if (!current || !latest || current === latest) {
+    return;
+  }
+  hasNotifiedNewRelease = true;
+  const url = $latestReleaseUrl.get();
+  toaster.info({
+    title: t('initial.newReleaseTitle'),
+    description: t('initial.newReleaseDesc', { version: latest }),
+    duration: Number.POSITIVE_INFINITY,
+    action: {
+      label: t('initial.newReleaseLink'),
+      onClick() {
+        openUrl(url).catch(console.error);
+      },
+    },
+  });
+}
+
 export async function initApp(t: AppTranslator) {
+  notifyNewRelease(t);
   $isWzLoading.set(true);
   $initLoadProgress.set(InitLoadProgress.SaveFile);
   await nextTick();

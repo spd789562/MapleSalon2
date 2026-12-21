@@ -1,10 +1,11 @@
-import { createMemo } from 'solid-js';
+import { Show, createMemo } from 'solid-js';
 import { css } from 'styled-system/css';
 import { useTranslate } from '@/context/i18n';
 import { useLocalizedOptions } from '@/hook/useLocalizedOptions';
 
 import { usePureStore } from '@/store';
 import {
+  type PreviewEffectHsv,
   $previewChairEffectHsv,
   $previewMountEffectHsv,
   $previewSkillEffectHsv,
@@ -18,7 +19,7 @@ import {
 } from '@/store/previewEffectHsv';
 
 import ResetIcon from 'lucide-solid/icons/rotate-ccw';
-import RandomLineIcon from 'mingcute_icon/svg/other/random_line.svg';
+import RandomLineIcon from '@mingcute/svg/core-regular/random.svg';
 import { VStack } from 'styled-system/jsx/vstack';
 import { HStack } from 'styled-system/jsx/hstack';
 import { SimpleSelect as Select } from '@/components/ui/select';
@@ -26,8 +27,12 @@ import { Button } from '@/components/ui/button';
 import { IconButton } from '@/components/ui/icon-button';
 import { Text } from '@/components/ui/text';
 import { EquipHsvSlider } from './EquipHsvSlider';
+import { AdjustBlackSwitch } from './AdjustBlackSwitch';
 
 import { ColorRange } from '@/renderer/filter/hsvAdjustmentFilter';
+
+/** the random button is hidden for now */
+const SHOW_RANDOM_BUTTON = false;
 
 export type PreviewEffectTarget = 'chair' | 'mount' | 'skill';
 
@@ -55,9 +60,9 @@ export const PreviewEffectHsvAdjust = (props: PreviewEffectHsvAdjustProps) => {
     }
   });
 
-  const setField = (
-    field: 'colorRange' | 'hue' | 'saturation' | 'brightness' | 'alpha',
-    value: number,
+  const setField = <K extends keyof PreviewEffectHsv>(
+    field: K,
+    value: PreviewEffectHsv[K],
   ) => {
     if (props.target === 'chair') {
       setPreviewChairEffectHsvField(field, value);
@@ -140,15 +145,22 @@ export const PreviewEffectHsvAdjust = (props: PreviewEffectHsvAdjustProps) => {
             setField('colorRange', Number(detail.value[0]));
           }}
         />
-        <IconButton
-          marginLeft="auto"
-          variant="outline"
-          size="sm"
-          onClick={handleRandomAll}
-          title={t('dye.randomPrism')}
-        >
-          <RandomLineIcon />
-        </IconButton>
+        <AdjustBlackSwitch
+          checked={state().adjustBlack}
+          onCheckedChange={(v) => setField('adjustBlack', v)}
+        />
+        {/* random button is hidden for now, the adjust black switch takes its place */}
+        <Show when={SHOW_RANDOM_BUTTON}>
+          <IconButton
+            marginLeft="auto"
+            variant="outline"
+            size="sm"
+            onClick={handleRandomAll}
+            title={t('dye.randomPrism')}
+          >
+            <RandomLineIcon />
+          </IconButton>
+        </Show>
       </HStack>
       <VStack gap="0.5" w="full">
         <EquipHsvSlider

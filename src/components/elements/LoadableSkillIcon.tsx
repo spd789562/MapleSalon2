@@ -4,10 +4,7 @@ import { setItemContextMenuTargetInfo } from '@/store/itemContextMenu';
 
 import CircleHelpIcon from 'lucide-solid/icons/circle-help';
 import { Skeleton } from '@/components/ui/skeleton';
-import {
-  IconContainer,
-  IconImage,
-} from '@/components/elements/LoadableIcon';
+import { IconContainer, IconImage } from '@/components/elements/LoadableIcon';
 
 import { useItemContextTrigger } from '@/context/itemContextMenu';
 
@@ -65,11 +62,11 @@ export const LoadableSkillIcon = (props: LoadableSkillIconProps) => {
             ? { width: props.width, height: props.height }
             : undefined
         }
+        onContextMenu={handleContextMenu}
       >
         <Show when={!isError()} fallback={<CircleHelpIcon />}>
           <IconImage
             {...contextTriggerProps}
-            onContextMenu={handleContextMenu}
             src={iconPath()}
             alt={props.name || props.id.toString()}
             onLoad={onLoad}
